@@ -1,0 +1,76 @@
+{
+  "name": "kotobalab",
+  "displayName": "KotobaLab",
+  "description": "在 VS Code 侧边栏阅读语法、读解和单词。",
+  "version": "0.0.1",
+  "publisher": "kotobalab",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:kotobalab.study"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "kotobalab.study",
+          "name": "KotobaLab"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kotobalab.toggleHidden",
+        "title": "KotobaLab: Hide or Show",
+        "icon": "$(eye)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "kotobalab.toggleHidden",
+        "key": "ctrl+alt+h",
+        "when": "view == kotobalab.study"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "kotobalab.toggleHidden",
+          "when": "view == kotobalab.study",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "KotobaLab",
+      "properties": {
+        "kotobalab.webRoot": {
+          "type": "string",
+          "default": "",
+          "description": "KotobaLabWeb 目录。留空时使用插件旁边的 KotobaLabWeb。"
+        },
+        "kotobalab.dataRoot": {
+          "type": "string",
+          "default": "",
+          "description": "KotobaLabData 目录。留空时使用插件旁边的 KotobaLabData。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "24.x",
+    "@types/vscode": "1.80.0",
+    "typescript": "^5.9.3"
+  }
+}
